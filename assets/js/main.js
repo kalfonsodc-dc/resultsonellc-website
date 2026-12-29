@@ -101,6 +101,9 @@ function initNav() {
     btn.className = 'submenu-toggle';
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', submenu.id);
+    // Both an aria-label and hidden text: the label is what assistive tech
+    // uses, the span keeps a name for tools that only read text content.
+    btn.setAttribute('aria-label', link.textContent.trim() + ' submenu');
     btn.innerHTML = '<span class="visually-hidden">' + link.textContent.trim() + ' submenu</span>';
     link.insertAdjacentElement('afterend', btn);
 
