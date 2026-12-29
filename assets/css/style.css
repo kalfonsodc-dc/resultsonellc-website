@@ -1911,3 +1911,15 @@ legend {
 @media (max-width: 560px) {
   .takeaway-grid { grid-template-columns: 1fr; }
 }
+
+/* A URL used as visible link text has no break opportunity, so it sets its
+   container's minimum width and forces sideways scrolling at 320px, failing
+   1.4.10 Reflow. `anywhere` breaks it only when it would otherwise overflow,
+   and unlike `break-word` it also lowers the min-content width, which is what
+   a grid or flex container measures. */
+.staff-card,
+.staff-card p,
+.content-block p,
+.content-block li {
+  overflow-wrap: anywhere;
+}
